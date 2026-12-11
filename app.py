@@ -180,7 +180,7 @@ def widget():
     bundle = ROOT / "dist" / "widget.js"
     if not bundle.is_file():
         raise HTTPException(503, "Build the widget with npm ci and npm run build.")
-    return FileResponse(bundle, media_type="text/javascript")
+    return FileResponse(bundle, media_type="text/javascript", headers={"Cache-Control": "no-cache"})
 
 
 @app.post("/chat")

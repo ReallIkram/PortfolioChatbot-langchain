@@ -210,15 +210,18 @@ function Chat() {
       onClick={(event) => {
         if (dragged.current && event.detail !== 0) return;
         toggleChat();
-      }}>{open ? "Hide chat" : "Chat"}</button>
+      }}><span aria-hidden="true">⠿</span>{open ? "Hide chat" : "Chat"}</button>
   </div>;
 }
 
-const host = document.createElement("div");
-const shadow = host.attachShadow({ mode: "open" });
-const style = document.createElement("style");
-style.textContent = css;
-const mount = document.createElement("div");
-shadow.append(style, mount);
-document.body.append(host);
-createRoot(mount).render(<Chat />);
+if (!document.getElementById("portfolio-chat-widget")) {
+  const host = document.createElement("div");
+  host.id = "portfolio-chat-widget";
+  const shadow = host.attachShadow({ mode: "open" });
+  const style = document.createElement("style");
+  style.textContent = css;
+  const mount = document.createElement("div");
+  shadow.append(style, mount);
+  document.body.append(host);
+  createRoot(mount).render(<Chat />);
+}

@@ -1,19 +1,19 @@
 :host {
-  --chat-accent: var(--portfolio-chat-accent, #198754);
-  --chat-surface: var(--portfolio-chat-surface, #fff);
-  --chat-background: var(--portfolio-chat-background, #f4f6f5);
-  --chat-text: var(--portfolio-chat-text, #212529);
-  --chat-border: var(--portfolio-chat-border, #dbe2de);
+  --chat-accent: var(--portfolio-chat-accent, var(--bs-success, #198754));
+  --chat-surface: var(--portfolio-chat-surface, var(--bs-body-bg, #fff));
+  --chat-background: var(--portfolio-chat-background, var(--bs-tertiary-bg, #f4f6f5));
+  --chat-text: var(--portfolio-chat-text, var(--bs-body-color, #212529));
+  --chat-border: var(--portfolio-chat-border, var(--bs-border-color, #dbe2de));
   color: var(--chat-text);
   font-family: inherit;
   font-size: .9375rem;
   line-height: 1.4;
 }
 :host-context([data-theme="dark"]), :host-context([data-bs-theme="dark"]), :host-context(.dark) {
-  --chat-surface: var(--portfolio-chat-surface, #202623);
-  --chat-background: var(--portfolio-chat-background, #2e3732);
-  --chat-text: var(--portfolio-chat-text, #f1f5f2);
-  --chat-border: var(--portfolio-chat-border, #46544d);
+  --chat-surface: var(--portfolio-chat-surface, var(--bs-body-bg, #202623));
+  --chat-background: var(--portfolio-chat-background, var(--bs-tertiary-bg, #2e3732));
+  --chat-text: var(--portfolio-chat-text, var(--bs-body-color, #f1f5f2));
+  --chat-border: var(--portfolio-chat-border, var(--bs-border-color, #46544d));
 }
 .chat-widget {
   position: fixed;
@@ -33,7 +33,15 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--chat-accent
 }
 .fab, header { touch-action: none; user-select: none; cursor: grab; }
 .fab:active, header:active, .grip:active { cursor: grabbing; }
-.fab { display: block; width: 6rem; border-radius: 999px; }
+.fab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  width: 7.25rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 section {
   position: absolute;
   bottom: calc(100% + 8px);

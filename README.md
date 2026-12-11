@@ -32,4 +32,8 @@ curl -fsS http://localhost:3000/chat \
 <script defer src="https://YOUR-SERVICE.onrender.com/widget.js"></script>
 ```
 
+If the old button still appears after Render deploys the new commit, remove any local copy of the widget and use `/widget.js?v=2` in your embed to bypass the old cached URL. The floating button and the open panel’s header are both drag handles.
+
+The widget inherits your font and uses Bootstrap’s theme colors when available. To match a custom theme, set `--portfolio-chat-accent`, `--portfolio-chat-surface`, `--portfolio-chat-background`, `--portfolio-chat-text`, and `--portfolio-chat-border` in your portfolio CSS.
+
 Push updates to `documents/` and redeploy to refresh the chatbot's answers.
