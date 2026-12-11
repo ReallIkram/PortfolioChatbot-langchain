@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-chatbot-widget",
+  "private": true,
+  "scripts": {
+    "build": "esbuild widget.jsx --bundle --minify --loader:.css=text --outfile=dist/widget.js"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
